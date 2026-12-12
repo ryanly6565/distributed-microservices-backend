@@ -1,0 +1,7 @@
+OrderGateway
+OrderGateway.Handlers
+OrderService
+ProductService
+UserService
+Utilities
+WorkloadParser

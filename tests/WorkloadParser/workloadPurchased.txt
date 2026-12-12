@@ -1,0 +1,18 @@
+# Setup test data
+USER create 5 purchaseTestUser test@example.com password123
+PRODUCT create 201 TestProduct1 Description 9.99 100
+PRODUCT create 202 TestProduct2 Description 19.99 50
+
+# Place orders
+ORDER place 201 5 3  # User 5 buys 3 of product 201
+ORDER place 202 5 1  # User 5 buys 1 of product 202
+ORDER place 201 5 2  # User 5 buys 2 more of product 201 (total 5)
+
+# Query purchases
+USER get 5  # Verify user exists
+PRODUCT info 201  # Check updated inventory
+PRODUCT info 202  # Check updated inventory
+
+# Test purchased endpoint
+USER purchased 5  # This should show {201:5, 202:1}
+USER purchased 999  # This should return 404 - user not found

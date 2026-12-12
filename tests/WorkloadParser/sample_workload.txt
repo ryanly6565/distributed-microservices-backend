@@ -1,0 +1,59 @@
+# 1. User Service Operations
+# Create users
+USER create 1 john john@example.com pass123
+USER create 2 alice alice@example.com pass456
+
+# Get user info
+USER get 1
+USER get 2
+
+# Update user
+USER update 1 email:john.new@example.com
+USER update 2 username:alice2023 password:newpass789
+
+# Test non-existent user
+USER get 999
+
+# 2. Product Service Operations
+# Create products with proper quoting
+PRODUCT create 1 "Gaming Laptop" "High-end gaming laptop" 1299.99 10
+PRODUCT create 2 "Smartphone" "Latest model smartphone" 799.99 20
+PRODUCT create 3 "Headphones" "Wireless noise-canceling headphones" 199.99 50
+
+# Get product info
+PRODUCT info 1
+PRODUCT info 2
+PRODUCT info 3
+
+# Update products
+PRODUCT update 1 price:1199.99
+PRODUCT update 2 quantity:15
+PRODUCT update 3 name:"Premium Headphones" description:"Premium wireless headphones with ANC"
+
+# Test non-existent product
+PRODUCT info 999
+
+# 3. Order Service Operations
+# Place orders
+ORDER place 1 1 2  # User 1 buys 2 laptops
+ORDER place 1 2 1  # User 1 buys 1 smartphone
+ORDER place 2 3 3  # User 2 buys 3 headphones
+
+# Check purchases
+ORDER purchased 1  # Should show laptop and smartphone purchases
+ORDER purchased 2  # Should show headphone purchase
+ORDER purchased 999  # Should return 404 for non-existent user
+
+# Test quantity limits
+ORDER place 1 1 100  # Should fail - not enough laptops
+ORDER place 2 2 0    # Should fail - invalid quantity
+
+# Delete products and verify
+PRODUCT delete 3 "Premium Headphones" 199.99 47  # Quantity reduced by 3 from previous purchase
+PRODUCT info 3  # Should still exist
+
+# Test invalid operations
+USER create -1 invalid invalid@test.com pass  # Invalid user ID
+PRODUCT create 0 "Invalid" "Test" -10.99 0    # Invalid price and quantity
+ORDER place 1 999 1  # Order non-existent product
+ORDER place 999 1 1  # Order with non-existent user 

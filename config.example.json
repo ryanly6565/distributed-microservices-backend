@@ -1,0 +1,27 @@
+{
+  "OrderGateway": {
+    "port": 9000,
+    "ip": "0.0.0.0"
+  },
+  "UserService": {
+        "port": 9001,
+        "ip": "0.0.0.0"
+    }   ,
+    "OrderService": {
+        "port": 9003,
+        "ip": "0.0.0.0"
+    }   ,
+    "ProductService": {
+        "port": 9002,
+        "ip": "0.0.0.0"
+    }   ,
+    "VirtualMachines": {
+        "locations": ["127.0.0.1"],
+        "user_db_port": "5433",
+        "product_db_port": "5434",
+        "order_db_port": "5435",
+        "order_service_port": "9003",
+        "user_service_port": "9001",
+        "product_service_port": "9002"
+    }
+}

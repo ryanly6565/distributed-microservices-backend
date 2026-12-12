@@ -1,0 +1,40 @@
+version: "3"
+services:
+  users-db:
+    image: postgres
+    container_name: users-db
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: testpassword
+      POSTGRES_DB: a2
+    ports:
+      - "5433:5432"
+    volumes:
+      - user-data:/var/lib/postgresql/data
+  products-db:
+    image: postgres
+    container_name: products-db
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: testpassword
+      POSTGRES_DB: a2
+    ports:
+      - "5434:5432"
+    volumes:
+      - product-data:/var/lib/postgresql/data
+  orders-db:
+    image: postgres
+    container_name: orders-db
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: testpassword
+      POSTGRES_DB: a2
+    ports:
+      - "5435:5432"
+    volumes:
+      - order-data:/var/lib/postgresql/data
+
+volumes:
+  user-data:
+  product-data:
+  order-data:

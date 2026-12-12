@@ -1,0 +1,15 @@
+{
+    auto_https off
+}
+
+:8081 {
+    reverse_proxy {
+        to localhost:9000 computer-2.local:9000 computer-3.local:9000
+        
+        transport http {
+            keepalive off
+            dial_timeout 10s
+            response_header_timeout 15s
+        }
+    }
+}
