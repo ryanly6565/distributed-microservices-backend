@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"OrderGateway"},{"l":"OrderGateway.Handlers"},{"l":"OrderService"},{"l":"ProductService"},{"l":"UserService"},{"l":"Utilities"},{"l":"WorkloadParser"}];updateSearchResults();

@@ -1,7 +1,6 @@
-version: "3"
 services:
   users-db:
-    image: postgres
+    image: postgres:17
     container_name: users-db
     restart: always
     environment:
@@ -12,7 +11,7 @@ services:
     volumes:
       - user-data:/var/lib/postgresql/data
   products-db:
-    image: postgres
+    image: postgres:17
     container_name: products-db
     restart: always
     environment:
@@ -23,7 +22,7 @@ services:
     volumes:
       - product-data:/var/lib/postgresql/data
   orders-db:
-    image: postgres
+    image: postgres:17
     container_name: orders-db
     restart: always
     environment:

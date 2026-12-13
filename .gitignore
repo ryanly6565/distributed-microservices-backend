@@ -22,3 +22,20 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+/config.json
+/compiled/
+/docs/
+!libs/*.jar
+libs/sqlite-jdbc-*.jar
+
+*.db
+*.sqlite
+*.sqlite3
+
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.db-*
+*.sqlite-*

@@ -44,7 +44,7 @@ public class UserService {
 	    // Set up repository
         UserRepository repository = null;
         try {
-//            repository = new SQLiteUserRepository("jdbc:sqlite:../data/users.db");
+            //repository = new SQLiteUserRepository("jdbc:sqlite:../data/users.db");
             String dbURL = String.format("jdbc:postgresql://localhost:%d/a2", dbPort);
             repository = new PostgresUserRepository(dbURL, "postgres",
                     "testpassword");

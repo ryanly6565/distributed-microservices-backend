@@ -33,5 +33,9 @@ public class CreateUserRequest {
         this.username = username;
         this.email = email;
         this.password = password;
+
+        if (id <= 0) {
+            throw new IllegalArgumentException("User ID must be a positive integer");
+        }
     }
 }
